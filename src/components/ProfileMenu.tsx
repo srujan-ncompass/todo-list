@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton'
 import Popover from '@mui/material/Popover'
 import Typography from '@mui/material/Typography'
 import { Link as RouterLink } from 'react-router-dom'
-import type { User } from '../data/user'
+import { logout, type User } from '../api/auth'
 import { colors } from '../theme'
 
 export default function ProfileMenu({ user }: { user: User }) {
@@ -53,7 +53,7 @@ export default function ProfileMenu({ user }: { user: User }) {
             <Typography sx={{ fontWeight: 700 }}>{user.name}</Typography>
             <Typography>{user.email}</Typography>
           </Box>
-          <Button component={RouterLink} to="/login">
+          <Button component={RouterLink} to="/login" onClick={logout}>
             Log out
           </Button>
         </Box>

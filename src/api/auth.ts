@@ -7,6 +7,7 @@ export const AUTH_ENDPOINTS = {
 } as const
 
 const TOKEN_KEY = 'hub.accessToken'
+const EMAIL_KEY = 'hub.email'
 
 export interface LoginRequest {
   email: string
@@ -20,6 +21,12 @@ export interface SignupRequest extends LoginRequest {
 
 export interface LoginResponse {
   accessToken: string
+}
+
+export interface User {
+  name: string
+  email: string
+  imageUrl?: string
 }
 
 export interface MessageResponse {
@@ -36,20 +43,55 @@ function errorMessage(status: number, message?: string | string[]) {
   return Array.isArray(message) ? message.join('. ') : message
 }
 
-async function post<T>(path: string, body: unknown): Promise<T> {
+export const getToken = () => sessionStorage.getItem(TOKEN_KEY)
+
+export function logout() {
+  sessionStorage.removeItem(TOKEN_KEY)
+  sessionStorage.removeItem(EMAIL_KEY)
+}
+
+function readClaims(token: string): Partial<User> {
+  try {
+    const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')
+    const bytes = Uint8Array.from(atob(base64), (char) => char.charCodeAt(0))
+    return JSON.parse(new TextDecoder().decode(bytes))
+  } catch {
+    return {}
+  }
+}
+
+// There is no profile endpoint, so this reads the token and falls back to the typed email.
+export function getUser(): User {
+  const claims = readClaims(getToken() ?? '')
+  const email = claims.email ?? sessionStorage.getItem(EMAIL_KEY) ?? ''
+  return { email, name: claims.name ?? email }
+}
+
+/** Sends a POST when there is a body, otherwise a GET. */
+export async function request<T>(path: string, body?: unknown): Promise<T> {
   if (!API_BASE_URL) {
     throw new AuthError('This form is not connected yet. Please try again later.')
   }
 
+  const token = getToken()
   let response: Response
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      method: body ? 'POST' : 'GET',
+      headers: {
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
     throw new AuthError('We could not reach The Hub. Check your connection and try again.')
+  }
+
+  // An expired or rejected token ends the session.
+  if (response.status === 401 && token) {
+    logout()
+    window.location.assign('/login')
   }
 
   // Errors come as { message: string | string[] }, a list for validation failures.
@@ -61,12 +103,14 @@ async function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export async function login(body: LoginRequest) {
-  const { accessToken } = await post<LoginResponse>(AUTH_ENDPOINTS.login, body)
+  logout()
+  const { accessToken } = await request<LoginResponse>(AUTH_ENDPOINTS.login, body)
   // Cleared when the tab closes, so it does not linger on a shared computer.
   sessionStorage.setItem(TOKEN_KEY, accessToken)
+  sessionStorage.setItem(EMAIL_KEY, body.email)
 }
 
-export const signup = (body: SignupRequest) => post<MessageResponse>(AUTH_ENDPOINTS.signup, body)
+export const signup = (body: SignupRequest) => request<MessageResponse>(AUTH_ENDPOINTS.signup, body)
 
 export const verifyEmail = (token: string) =>
-  post<MessageResponse>(AUTH_ENDPOINTS.verifyEmail, { token })
+  request<MessageResponse>(AUTH_ENDPOINTS.verifyEmail, { token })

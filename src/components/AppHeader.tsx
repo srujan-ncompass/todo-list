@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box'
 import Link from '@mui/material/Link'
 import { Link as RouterLink } from 'react-router-dom'
-import type { User } from '../data/user'
+import type { User } from '../api/auth'
 import ProfileMenu from './ProfileMenu'
 
 export const frame = {
