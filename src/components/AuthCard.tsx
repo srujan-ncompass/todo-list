@@ -36,7 +36,7 @@ export default function AuthCard(props: AuthCardProps) {
         flexDirection: 'column',
         gap: 2,
         p: 3,
-        border: `1px solid ${colors.border}`,
+        border: `1px solid #0000`,
         borderBottom: `3px solid ${colors.blush}`,
         borderRadius: '10px',
       }}
