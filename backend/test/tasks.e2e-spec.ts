@@ -61,8 +61,20 @@ describe('tasks', () => {
   });
 
   it('serves Swagger with every route', async () => {
-    await http().get('/api/docs/').expect(200);
-    const { body } = await http().get('/api/docs-json').expect(200);
+    const { SWAGGER_USER = '', SWAGGER_PASSWORD = '' } = process.env;
+    for (const path of ['/api/docs', '/api/docs-json', '/API/DOCS-YAML']) {
+      await http().get(path).expect(401);
+      await http().get(path).auth(SWAGGER_USER, 'wrong-password').expect(401);
+    }
+    await http().get('/api/docs/swagger-ui-init.js').expect(401);
+    await http()
+      .get('/api/docs/')
+      .auth(SWAGGER_USER, SWAGGER_PASSWORD)
+      .expect(200);
+    const { body } = await http()
+      .get('/api/docs-json')
+      .auth(SWAGGER_USER, SWAGGER_PASSWORD)
+      .expect(200);
     expect(Object.keys(body.paths).sort()).toEqual([
       '/auth/forgot-password',
       '/auth/forgot-password/confirm',

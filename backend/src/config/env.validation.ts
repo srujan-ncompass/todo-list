@@ -42,6 +42,13 @@ class Env {
 
   @IsString()
   @IsNotEmpty()
+  SWAGGER_USER: string;
+
+  @MinLength(12)
+  SWAGGER_PASSWORD: string;
+
+  @IsString()
+  @IsNotEmpty()
   SMTP_HOST: string;
 
   @Type(() => Number)

@@ -17,6 +17,8 @@ docker compose up --build
 | Health | http://localhost:3001/health |
 | Postgres | `127.0.0.1:55433`, db `todo`, user `todo` |
 
+Swagger asks for `SWAGGER_USER` / `SWAGGER_PASSWORD` from `.env`.
+
 Edits in `backend/src` hot reload. Migrations run on startup.
 
 ## Endpoints
