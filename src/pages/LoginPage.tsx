@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { login } from '../api/auth'
 import AuthCard from '../components/AuthCard'
 import AuthLayout from '../components/AuthLayout'
@@ -5,6 +6,7 @@ import TextField from '../components/TextField'
 import { isEmail, useAuthForm } from '../hooks/useAuthForm'
 
 export default function LoginPage() {
+  const navigate = useNavigate()
   const { field, handleSubmit, formError, success, pending } = useAuthForm(
     { email: '', password: '' },
     ({ email, password }) => ({
@@ -13,7 +15,8 @@ export default function LoginPage() {
     }),
     async ({ email, password }) => {
       await login({ email: email.trim(), password })
-      return 'You are signed in.'
+      navigate('/welcome')
+      return ''
     },
   )
 

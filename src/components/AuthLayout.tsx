@@ -1,21 +1,14 @@
 import { useEffect, type ReactNode } from 'react'
 import Box from '@mui/material/Box'
-import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
-import { Link as RouterLink } from 'react-router-dom'
 import { colors } from '../theme'
+import AppHeader, { frame } from './AppHeader'
 
 interface AuthLayoutProps {
   pageTitle: string
   heading: string
   intro: string
   children: ReactNode
-}
-
-const frame = {
-  width: { xs: 'calc(100% - 32px)', md: 'calc(100% - 48px)', lg: '90%' },
-  maxWidth: 1280,
-  mx: 'auto',
 }
 
 const highlights = [
@@ -31,27 +24,7 @@ export default function AuthLayout({ pageTitle, heading, intro, children }: Auth
 
   return (
     <>
-      <Box component="header" sx={{ bgcolor: 'primary.main', py: 2 }}>
-        <Box sx={frame}>
-          <Link
-            component={RouterLink}
-            to="/"
-            underline="none"
-            variant="h2"
-            sx={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              minWidth: 48,
-              minHeight: 48,
-              color: 'primary.contrastText',
-              '&:hover': { color: 'primary.contrastText' },
-              '&:focus-visible, &.Mui-focusVisible': { outlineColor: 'primary.contrastText' },
-            }}
-          >
-            Hub
-          </Link>
-        </Box>
-      </Box>
+      <AppHeader />
       <Box
         component="main"
         sx={{ ...frame, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: '32px 96px', py: 6 }}

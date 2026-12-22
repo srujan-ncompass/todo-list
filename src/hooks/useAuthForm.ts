@@ -54,7 +54,9 @@ export function useAuthForm<T extends Record<string, string>>(
     }
   }
 
-  return { field, handleSubmit, formError, success, pending }
+  const reset = () => setValues(initialValues)
+
+  return { field, handleSubmit, reset, formError, success, pending }
 }
 
 export const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
