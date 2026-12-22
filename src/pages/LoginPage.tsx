@@ -12,8 +12,8 @@ export default function LoginPage() {
       password: password ? undefined : 'Enter your password.',
     }),
     async ({ email, password }) => {
-      const { user } = await login({ email: email.trim(), password })
-      return `Signed in as ${user.name}.`
+      await login({ email: email.trim(), password })
+      return 'You are signed in.'
     },
   )
 
