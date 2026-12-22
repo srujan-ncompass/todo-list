@@ -10,7 +10,7 @@ interface TextFieldProps {
   error?: string
   name: string
   value: string
-  type: 'text' | 'email' | 'password'
+  type: 'text' | 'email' | 'password' | 'tel'
   autoComplete: string
   onChange: (event: ChangeEvent<HTMLInputElement>) => void
 }

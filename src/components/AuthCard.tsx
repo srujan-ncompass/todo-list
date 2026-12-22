@@ -18,7 +18,9 @@ interface AuthCardProps {
   prompt: string
   linkTo: string
   linkLabel: string
-  children: ReactNode
+  children?: ReactNode
+  /** Replaces the submit button, for when there is nothing left to submit. */
+  action?: ReactNode
 }
 
 export default function AuthCard(props: AuthCardProps) {
@@ -50,9 +52,13 @@ export default function AuthCard(props: AuthCardProps) {
       <Typography role="status" sx={{ '&:empty': { position: 'absolute' } }}>
         {props.success}
       </Typography>
-      <Button type="submit" aria-disabled={props.pending}>
-        {props.pending ? props.pendingLabel : props.submitLabel}
-      </Button>
+      {props.action === undefined ? (
+        <Button type="submit" aria-disabled={props.pending}>
+          {props.pending ? props.pendingLabel : props.submitLabel}
+        </Button>
+      ) : (
+        props.action
+      )}
       <Typography>
         {props.prompt}{' '}
         <Link component={RouterLink} to={props.linkTo} sx={{ display: 'inline-block', py: '10px', fontWeight: 700 }}>

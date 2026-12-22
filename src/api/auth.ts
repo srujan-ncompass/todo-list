@@ -3,7 +3,10 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '')
 export const AUTH_ENDPOINTS = {
   login: '/auth/login',
   signup: '/auth/signup',
+  verifyEmail: '/auth/verify-email',
 } as const
+
+const TOKEN_KEY = 'hub.accessToken'
 
 export interface LoginRequest {
   email: string
@@ -12,15 +15,26 @@ export interface LoginRequest {
 
 export interface SignupRequest extends LoginRequest {
   name: string
+  phone: string
 }
 
-export interface AuthResponse {
-  token: string
-  user: { id: string; name: string; email: string }
+export interface LoginResponse {
+  accessToken: string
+}
+
+export interface MessageResponse {
+  message: string
 }
 
 /** Its message is written for the person using the form. */
 export class AuthError extends Error {}
+
+function errorMessage(status: number, message?: string | string[]) {
+  if (status === 429) return 'Too many tries. Wait a minute, then try again.'
+  // A bare 500 says nothing useful to the person.
+  if (status === 500 || !message) return 'Something went wrong. Please try again.'
+  return Array.isArray(message) ? message.join('. ') : message
+}
 
 async function post<T>(path: string, body: unknown): Promise<T> {
   if (!API_BASE_URL) {
@@ -38,14 +52,21 @@ async function post<T>(path: string, body: unknown): Promise<T> {
     throw new AuthError('We could not reach The Hub. Check your connection and try again.')
   }
 
-  // Expects errors as { "message": "..." }
+  // Errors come as { message: string | string[] }, a list for validation failures.
   const data = await response.json().catch(() => null)
   if (!response.ok || !data) {
-    throw new AuthError(data?.message ?? 'Something went wrong. Please try again.')
+    throw new AuthError(errorMessage(response.status, data?.message))
   }
   return data as T
 }
 
-export const login = (body: LoginRequest) => post<AuthResponse>(AUTH_ENDPOINTS.login, body)
+export async function login(body: LoginRequest) {
+  const { accessToken } = await post<LoginResponse>(AUTH_ENDPOINTS.login, body)
+  // Cleared when the tab closes, so it does not linger on a shared computer.
+  sessionStorage.setItem(TOKEN_KEY, accessToken)
+}
 
-export const signup = (body: SignupRequest) => post<AuthResponse>(AUTH_ENDPOINTS.signup, body)
+export const signup = (body: SignupRequest) => post<MessageResponse>(AUTH_ENDPOINTS.signup, body)
+
+export const verifyEmail = (token: string) =>
+  post<MessageResponse>(AUTH_ENDPOINTS.verifyEmail, { token })
