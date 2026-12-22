@@ -8,6 +8,7 @@ import { Public } from '../decorators/public.decorator';
 export class HealthController {
   constructor(private readonly dataSource: DataSource) {}
 
+  // Public so uptime checks need no token.
   @Public()
   @Get()
   async check() {
