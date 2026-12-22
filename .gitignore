@@ -4,6 +4,8 @@
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Local Claude settings
 .claude/settings.local.json
@@ -15,10 +17,14 @@ dist/
 build/
 .next/
 coverage/
+.vite/
+*.tsbuildinfo
+vite.config.*.timestamp-*
 
 # Logs, OS and editor files
 *.log
 .DS_Store
 Thumbs.db
+*.swp
 .vscode/
 .idea/
