@@ -21,6 +21,7 @@ export class TaskService {
     );
   }
 
+  // Always filtered by owner: users never see each other's tasks.
   findAll(userId: string) {
     return this.tasks.find({
       where: { userId },
