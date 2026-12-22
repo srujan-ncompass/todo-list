@@ -1,0 +1,14 @@
+CLAUDE.md
+.claude/commands/
+.claude/skills/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo

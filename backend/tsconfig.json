@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2023",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "isolatedModules": false,
+    "sourceMap": true,
+    "incremental": true,
+    "skipLibCheck": true,
+    "types": ["node", "jest"]
+  },
+  "watchOptions": {
+    // file events don't cross Windows/macOS bind mounts
+    "watchFile": "fixedPollingInterval",
+    "watchDirectory": "fixedPollingInterval"
+  },
+  "include": ["src/**/*", "test/**/*"]
+}
