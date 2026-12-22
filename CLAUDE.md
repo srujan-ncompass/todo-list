@@ -18,6 +18,6 @@ Execute - Act immediately upon approval
 
 ## Design Alignment
 
-Every task and all development MUST follow and align with DESIGN.md (`frontend/design.md`).
+Every task and all development MUST follow and align with DESIGN.md (`design.md`).
 Treat DESIGN.md as the source of truth for design, accessibility, and interaction rules.
 Before merge, work must pass the seven release checks and the Definition of done in DESIGN.md.
