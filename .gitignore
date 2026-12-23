@@ -28,3 +28,10 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# Kept local, not shared
+/.claude/
+/.githooks/
+/docs/
+/design.md
+/CLAUDE.md
