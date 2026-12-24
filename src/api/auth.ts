@@ -25,7 +25,7 @@ export interface LoginResponse {
 
 export interface User {
   name: string
-  email: string
+  email: number
   imageUrl?: string
 }
 
