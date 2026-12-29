@@ -19,7 +19,7 @@ const highlights = [
 
 export default function AuthLayout({ pageTitle, heading, intro, children }: AuthLayoutProps) {
   useEffect(() => {
-    document.title = `${pageTitle} | The Hub`
+    document.title = `${pageTitle} | Test todo list`
   }, [pageTitle])
 
   return (

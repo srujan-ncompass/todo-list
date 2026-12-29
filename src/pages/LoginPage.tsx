@@ -23,7 +23,7 @@ export default function LoginPage() {
   return (
     <AuthLayout
       pageTitle="Sign in"
-      heading="Welcome back to The Hub"
+      heading="Welcome back to Test todo list"
       intro="Sign in to pick up where you left off."
     >
       <AuthCard
@@ -34,7 +34,7 @@ export default function LoginPage() {
         formError={formError}
         success={success}
         onSubmit={handleSubmit}
-        prompt="New to The Hub?"
+        prompt="New to Test todo list?"
         linkTo="/signup"
         linkLabel="Create an account"
       >

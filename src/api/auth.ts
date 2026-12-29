@@ -25,7 +25,7 @@ export interface LoginResponse {
 
 export interface User {
   name: string
-  email: number
+  email: string
   imageUrl?: string
 }
 
@@ -85,7 +85,7 @@ export async function request<T>(path: string, body?: unknown): Promise<T> {
       body: body ? JSON.stringify(body) : undefined,
     })
   } catch {
-    throw new AuthError('We could not reach The Hub. Check your connection and try again.')
+    throw new AuthError('We could not reach Test todo list. Check your connection and try again.')
   }
 
   // An expired or rejected token ends the session.
