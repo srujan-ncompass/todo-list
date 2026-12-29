@@ -43,7 +43,7 @@ export default function SignupPage() {
   return (
     <AuthLayout
       pageTitle="Create account"
-      heading="Join The Hub"
+      heading="Join Test todo list"
       intro="Create an account to learn, manage and connect in one calm place."
     >
       <AuthCard

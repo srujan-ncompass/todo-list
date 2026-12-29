@@ -29,7 +29,7 @@ export default function AppHeader({ user }: { user?: User }) {
             '&:focus-visible, &.Mui-focusVisible': { outlineColor: 'primary.contrastText' },
           }}
         >
-          Hub
+          Test todo list
         </Link>
         {user && <ProfileMenu user={user} />}
       </Box>

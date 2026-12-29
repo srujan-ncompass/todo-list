@@ -20,7 +20,7 @@ export default function WelcomePage() {
   const reload = () => setVersion((current) => current + 1)
 
   useEffect(() => {
-    document.title = 'Welcome | The Hub'
+    document.title = 'Welcome | Test todo list'
   }, [])
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function WelcomePage() {
       <AppHeader user={getUser()} />
       <Box component="main" sx={{ ...frame, py: 6 }}>
         <Box sx={{ maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <Typography variant="h1">Welcome to The Hub</Typography>
+          <Typography variant="h1">Welcome to Test todo list</Typography>
           <TaskForm onCreated={reload} />
           <Typography variant="h2" id="todo-heading">
             Todo task list
